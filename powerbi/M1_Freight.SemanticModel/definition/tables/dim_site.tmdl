@@ -1,0 +1,53 @@
+table dim_site
+
+	column site_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column site_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site_name
+
+	column direction
+		dataType: string
+		summarizeBy: none
+		sourceColumn: direction
+
+	column section
+		dataType: string
+		summarizeBy: none
+		sourceColumn: section
+		sortByColumn: section_order
+
+	column section_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: section_order
+
+	column latitude
+		dataType: double
+		formatString: 0.00000
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		formatString: 0.00000
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	partition dim_site = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "dim_site.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"site_id", type text}, {"site_name", type text}, {"direction", type text}, {"section", type text}, {"section_order", Int64.Type}, {"latitude", type number}, {"longitude", type number}}, "en-US")
+			in
+				Typed

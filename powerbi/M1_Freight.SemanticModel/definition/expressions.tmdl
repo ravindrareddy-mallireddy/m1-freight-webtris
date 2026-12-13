@@ -1,0 +1,1 @@
+expression DataFolder = "C:\path\to\m1-freight-webtris\data\clean\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]

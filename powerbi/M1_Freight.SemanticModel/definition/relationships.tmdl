@@ -1,0 +1,11 @@
+relationship fact_to_dim_date
+	fromColumn: fact_traffic_hourly.date
+	toColumn: dim_date.Date
+
+relationship fact_to_dim_site
+	fromColumn: fact_traffic_hourly.site_id
+	toColumn: dim_site.site_id
+
+relationship fact_to_dim_hour
+	fromColumn: fact_traffic_hourly.hour
+	toColumn: dim_hour.hour

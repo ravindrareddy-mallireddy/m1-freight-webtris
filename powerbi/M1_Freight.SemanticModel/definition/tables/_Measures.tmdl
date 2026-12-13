@@ -1,0 +1,111 @@
+table _Measures
+	isHidden
+
+	/// All vehicles counted.
+	measure 'Vehicles' = SUM(fact_traffic_hourly[vehicles])
+		formatString: #,0
+		displayFolder: Traffic
+
+	/// Proxy: vehicles longer than 660 cm (661-1160 plus 1160+). Counted by length, so includes some coaches and large vans.
+	measure 'HGVs' = SUM(fact_traffic_hourly[hgv])
+		formatString: #,0
+		displayFolder: Traffic
+
+	/// Proxy for articulated lorries: vehicles over 1160 cm.
+	measure 'Large HGVs' = SUM(fact_traffic_hourly[hgv_large])
+		formatString: #,0
+		displayFolder: Traffic
+
+	measure 'HGV Share' = DIVIDE([HGVs], [Vehicles])
+		formatString: 0.0%
+		displayFolder: Traffic
+
+	measure 'Large HGV Share' = DIVIDE([Large HGVs], [Vehicles])
+		formatString: 0.0%
+		displayFolder: Traffic
+
+	/// Volume-weighted average of the quarter-hour average speeds.
+	measure 'Avg Speed (mph)' = DIVIDE(SUM(fact_traffic_hourly[speed_x_vehicles]), [Vehicles])
+		formatString: 0.0
+		displayFolder: Speed
+
+	/// Share of 15-minute periods with average speed under 50 mph.
+	measure 'Slow Share of Quarter-Hours' = DIVIDE(SUM(fact_traffic_hourly[slow_intervals]), SUM(fact_traffic_hourly[intervals]))
+		formatString: 0.0%
+		displayFolder: Speed
+
+	/// HGVs counted during quarter-hours averaging under 50 mph.
+	measure 'HGVs In Slow Traffic' = SUM(fact_traffic_hourly[hgv_slow])
+		formatString: #,0
+		displayFolder: Speed
+
+	measure 'HGV Slow Share' = DIVIDE([HGVs In Slow Traffic], [HGVs])
+		formatString: 0.00%
+		displayFolder: Speed
+
+	measure 'Days In View' = DISTINCTCOUNT(fact_traffic_hourly[date])
+		formatString: #,0
+		displayFolder: Helpers
+
+	measure 'Months In View' = DISTINCTCOUNT(dim_date[Month Index])
+		formatString: #,0
+		displayFolder: Helpers
+
+	measure 'HGVs per Day' = DIVIDE([HGVs], [Days In View])
+		formatString: #,0
+		displayFolder: Traffic
+
+	measure 'Weekday HGV Share' = CALCULATE([HGV Share], dim_date[Day Type] = "Weekday")
+		formatString: 0.0%
+		displayFolder: Weekday vs weekend
+
+	measure 'Weekend HGV Share' = CALCULATE([HGV Share], dim_date[Day Type] = "Weekend")
+		formatString: 0.0%
+		displayFolder: Weekday vs weekend
+
+	/// Percentage points; negative means freight is a smaller share of weekend traffic.
+	measure 'Weekend minus Weekday HGV Share' = [Weekend HGV Share] - [Weekday HGV Share]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Weekday vs weekend
+
+	/// PLACEHOLDER ASSUMPTION. Minutes of delay per HGV that passes in a slow quarter-hour. Replace with a sourced or measured value before publishing.
+	measure 'Assumed Delay Minutes per Slow HGV' = 3
+		formatString: 0.0
+		displayFolder: Cost model
+
+	/// PLACEHOLDER ASSUMPTION. Replace with a sourced figure (for example from DfT TAG data book) before publishing.
+	measure 'Assumed Value per HGV Hour (GBP)' = 40
+		formatString: #,0.00
+		displayFolder: Cost model
+
+	measure 'HGV Delay Hours' = [HGVs In Slow Traffic] * [Assumed Delay Minutes per Slow HGV] / 60
+		formatString: #,0
+		displayFolder: Cost model
+
+	/// Illustrative: depends entirely on the two assumptions above.
+	measure 'HGV Delay Cost (GBP)' = [HGV Delay Hours] * [Assumed Value per HGV Hour (GBP)]
+		formatString: £#,0
+		displayFolder: Cost model
+
+	measure 'HGV Delay Cost per Month (GBP)' = DIVIDE([HGV Delay Cost (GBP)], [Months In View])
+		formatString: £#,0
+		displayFolder: Cost model
+
+	/// 1 = site with the most HGVs in slow traffic.
+	measure 'Site Rank by HGVs In Slow Traffic' = RANKX(ALL(dim_site[site_name]), [HGVs In Slow Traffic], , DESC, DENSE)
+		formatString: 0
+		displayFolder: Ranking
+
+	column Dummy
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Dummy
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [Dummy = Int64.Type], {})
+			in
+				Source

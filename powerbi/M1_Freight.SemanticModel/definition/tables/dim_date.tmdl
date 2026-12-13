@@ -1,0 +1,83 @@
+table dim_date
+	dataCategory: Time
+
+	column 'Date'
+		dataType: dateTime
+		isNameInferred
+		isKey
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column 'Year'
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column 'Month Number'
+		dataType: int64
+		isNameInferred
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Month Number]
+
+	column 'Month Name'
+		dataType: string
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+	column 'Month Label'
+		dataType: string
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [Month Label]
+		sortByColumn: 'Month Index'
+
+	column 'Month Index'
+		dataType: int64
+		isNameInferred
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Month Index]
+
+	column 'Day Number'
+		dataType: int64
+		isNameInferred
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Day Number]
+
+	column 'Day Name'
+		dataType: string
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [Day Name]
+		sortByColumn: 'Day Number'
+
+	column 'Day Type'
+		dataType: string
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [Day Type]
+
+	partition dim_date = calculated
+		mode: import
+		source =
+			ADDCOLUMNS(
+				CALENDAR(DATE(2025, 7, 1), DATE(2026, 6, 30)),
+				"Year", YEAR([Date]),
+				"Month Number", MONTH([Date]),
+				"Month Name", FORMAT([Date], "mmm"),
+				"Month Label", FORMAT([Date], "mmm yyyy"),
+				"Month Index", YEAR([Date]) * 12 + MONTH([Date]),
+				"Day Number", WEEKDAY([Date], 2),
+				"Day Name", FORMAT([Date], "ddd"),
+				"Day Type", IF(WEEKDAY([Date], 2) > 5, "Weekend", "Weekday")
+			)

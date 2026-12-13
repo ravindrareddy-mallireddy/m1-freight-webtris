@@ -1,0 +1,78 @@
+table fact_traffic_hourly
+
+	column site_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: date
+
+	column hour
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: hour
+
+	column vehicles
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: vehicles
+
+	column hgv
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: hgv
+
+	column hgv_large
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: hgv_large
+
+	column speed_x_vehicles
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: speed_x_vehicles
+
+	column intervals
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: intervals
+
+	column slow_intervals
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: slow_intervals
+
+	column hgv_slow
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: hgv_slow
+
+	column vehicles_slow
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: vehicles_slow
+
+	partition fact_traffic_hourly = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "fact_traffic_hourly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"site_id", type text}, {"date", type date}, {"hour", Int64.Type}, {"vehicles", Int64.Type}, {"hgv", Int64.Type}, {"hgv_large", Int64.Type}, {"speed_x_vehicles", Int64.Type}, {"intervals", Int64.Type}, {"slow_intervals", Int64.Type}, {"hgv_slow", Int64.Type}, {"vehicles_slow", Int64.Type}}, "en-US")
+			in
+				Typed
