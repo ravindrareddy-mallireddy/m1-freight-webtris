@@ -1,6 +1,6 @@
 # M1 freight between J24 and J30
 
-Power BI portfolio project 3 (the hardest of the three).
+Power BI portfolio project 3 of 3. A one-page write-up is in `docs/one_page_writeup.md`.
 
 **Question:** Where and when does freight on the M1 around Nottingham and Derby slow down, and what does an hour of delay cost?
 
@@ -13,7 +13,7 @@ Power BI portfolio project 3 (the hardest of the three).
 - `data/raw/` downloaded 15-minute reports, gzipped, one file per site-month
 - `data/clean/` hourly fact table, site and hour dimensions, data-quality log
 - `powerbi/M1_Freight.SemanticModel/` the model as TMDL text files
-- `docs/` data notes, DAX measures, expected test values, Windows setup guide, write-up template
+- `docs/` write-up, data notes, DAX measures, expected test values, screenshots, Windows setup guide
 
 ## Run it
 ```bash
@@ -23,15 +23,19 @@ python3 scripts/03_clean.py
 python3 scripts/04_build_tmdl.py
 python3 scripts/05_check_model.py
 python3 scripts/06_make_docs.py
+python3 scripts/07_make_excel.py   # needs openpyxl; builds the workbook for Power BI Web
+M1_WORKBOOK_URL=... python3 scripts/08_make_web_scripts.py OUTDIR   # TMDL scripts for the Web model editor
 ```
 Step 1 is slow because it probes candidate sites. The committed `data/clean/dim_site.csv` already holds the result.
 
 ## Status
 - [x] Data downloaded and cleaned
-- [x] Semantic model written (TMDL), checked statically
-- [ ] Model loaded and tested in Power BI Desktop
-- [ ] Report pages
-- [ ] One-page write-up (`docs/writeup_template.md`)
-- [ ] Cost assumptions replaced with sourced values (see `docs/data_notes.md`)
+- [x] Semantic model written (TMDL) and checked statically
+- [x] Model built and tested in Power BI Web; headline numbers match an independent Python check
+- [x] Report: two pages (Overview, When and where), screenshots in `docs/screenshots/`
+- [x] One-page write-up (`docs/one_page_writeup.md`)
+- [x] Cost value sourced from DfT (see `docs/data_notes.md`)
 
-See `docs/windows_setup.md` for the Desktop build steps.
+![Overview](docs/screenshots/01_overview.jpg)
+
+I built the report in Power BI Web on a free licence, so it can't be published to the web. `docs/windows_setup.md` is the Desktop route.

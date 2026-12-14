@@ -11,9 +11,10 @@ Computed directly from `data/clean/fact_traffic_hourly.csv` with Python, indepen
 | HGVs In Slow Traffic | 1,748,449 |
 | Weekday HGV Share | 24.6% |
 | Weekend HGV Share | 11.4% |
-| HGV Delay Hours (3 min placeholder) | 87,422 |
-| HGV Delay Cost (GBP, 3 min and £40/h placeholders) | £3,496,898 |
-| HGV Delay Cost per Month (12 months) | £291,408 |
+| HGV Delay Hours | 96,303 |
+| Avg Delay per Slow HGV (min) | 3.3 |
+| HGV Delay Cost (GBP, at £87.29/h) | £8,406,289 |
+| HGV Delay Cost per Month (12 months) | £700,524 |
 
 HGV share by hour (all sites, all days):
 

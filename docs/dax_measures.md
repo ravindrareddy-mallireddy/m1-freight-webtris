@@ -108,40 +108,47 @@ Weekend minus Weekday HGV Share = [Weekend HGV Share] - [Weekday HGV Share]
 ```
 - Format: `+0.0%;-0.0%;0.0%`  |  Display folder: Weekday vs weekend  |  Percentage points; negative means freight is a smaller share of weekend traffic.
 
-## Assumed Delay Minutes per Slow HGV
-
-```dax
-Assumed Delay Minutes per Slow HGV = 3
-```
-- Format: `0.0`  |  Display folder: Cost model  |  PLACEHOLDER ASSUMPTION. Minutes of delay per HGV that passes in a slow quarter-hour. Replace with a sourced or measured value before publishing.
-
-## Assumed Value per HGV Hour (GBP)
-
-```dax
-Assumed Value per HGV Hour (GBP) = 40
-```
-- Format: `#,0.00`  |  Display folder: Cost model  |  PLACEHOLDER ASSUMPTION. Replace with a sourced figure (for example from DfT TAG data book) before publishing.
-
 ## HGV Delay Hours
 
 ```dax
-HGV Delay Hours = [HGVs In Slow Traffic] * [Assumed Delay Minutes per Slow HGV] / 60
+HGV Delay Hours = SUM(fact_traffic_hourly[hgv_delay_hours])
 ```
-- Format: `#,0`  |  Display folder: Cost model
+- Format: `#,0`  |  Display folder: Delay and cost  |  Estimated hours lost by HGVs in quarter-hours slower than 50 mph: HGVs x section length x (1/speed - 1/60 mph). Straight-line section length; speeds under 10 mph count as 10.
+
+## Avg Delay per Slow HGV (min)
+
+```dax
+Avg Delay per Slow HGV (min) = DIVIDE([HGV Delay Hours] * 60, [HGVs In Slow Traffic])
+```
+- Format: `0.0`  |  Display folder: Delay and cost  |  Measured from speeds, not assumed.
+
+## Value of HGV Time (GBP per hour)
+
+```dax
+Value of HGV Time (GBP per hour) = 87.29
+```
+- Format: `£#,0.00`  |  Display folder: Delay and cost  |  DfT TAG value of travel time for OGVs, 2026, 2023 prices (combined OGV figure, covers driver, vehicle and goods time). See docs/data_notes.md for the source.
 
 ## HGV Delay Cost (GBP)
 
 ```dax
-HGV Delay Cost (GBP) = [HGV Delay Hours] * [Assumed Value per HGV Hour (GBP)]
+HGV Delay Cost (GBP) = [HGV Delay Hours] * [Value of HGV Time (GBP per hour)]
 ```
-- Format: `£#,0`  |  Display folder: Cost model  |  Illustrative: depends entirely on the two assumptions above.
+- Format: `£#,0`  |  Display folder: Delay and cost  |  Estimate. Depends on the 50 mph slow threshold and the 60 mph reference speed.
 
 ## HGV Delay Cost per Month (GBP)
 
 ```dax
 HGV Delay Cost per Month (GBP) = DIVIDE([HGV Delay Cost (GBP)], [Months In View])
 ```
-- Format: `£#,0`  |  Display folder: Cost model
+- Format: `£#,0`  |  Display folder: Delay and cost
+
+## HGV Delay Hours per Km
+
+```dax
+HGV Delay Hours per Km = DIVIDE([HGV Delay Hours], SUM(dim_site[section_km]))
+```
+- Format: `#,0`  |  Display folder: Delay and cost  |  Delay hours divided by the km of road in view (each direction counted separately), so short and long sections can be compared.
 
 ## Site Rank by HGVs In Slow Traffic
 

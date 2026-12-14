@@ -68,28 +68,34 @@ table _Measures
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Weekday vs weekend
 
-	/// PLACEHOLDER ASSUMPTION. Minutes of delay per HGV that passes in a slow quarter-hour. Replace with a sourced or measured value before publishing.
-	measure 'Assumed Delay Minutes per Slow HGV' = 3
-		formatString: 0.0
-		displayFolder: Cost model
-
-	/// PLACEHOLDER ASSUMPTION. Replace with a sourced figure (for example from DfT TAG data book) before publishing.
-	measure 'Assumed Value per HGV Hour (GBP)' = 40
-		formatString: #,0.00
-		displayFolder: Cost model
-
-	measure 'HGV Delay Hours' = [HGVs In Slow Traffic] * [Assumed Delay Minutes per Slow HGV] / 60
+	/// Estimated hours lost by HGVs in quarter-hours slower than 50 mph: HGVs x section length x (1/speed - 1/60 mph). Straight-line section length; speeds under 10 mph count as 10.
+	measure 'HGV Delay Hours' = SUM(fact_traffic_hourly[hgv_delay_hours])
 		formatString: #,0
-		displayFolder: Cost model
+		displayFolder: Delay and cost
 
-	/// Illustrative: depends entirely on the two assumptions above.
-	measure 'HGV Delay Cost (GBP)' = [HGV Delay Hours] * [Assumed Value per HGV Hour (GBP)]
+	/// Measured from speeds, not assumed.
+	measure 'Avg Delay per Slow HGV (min)' = DIVIDE([HGV Delay Hours] * 60, [HGVs In Slow Traffic])
+		formatString: 0.0
+		displayFolder: Delay and cost
+
+	/// DfT TAG value of travel time for OGVs, 2026, 2023 prices (combined OGV figure, covers driver, vehicle and goods time). See docs/data_notes.md for the source.
+	measure 'Value of HGV Time (GBP per hour)' = 87.29
+		formatString: £#,0.00
+		displayFolder: Delay and cost
+
+	/// Estimate. Depends on the 50 mph slow threshold and the 60 mph reference speed.
+	measure 'HGV Delay Cost (GBP)' = [HGV Delay Hours] * [Value of HGV Time (GBP per hour)]
 		formatString: £#,0
-		displayFolder: Cost model
+		displayFolder: Delay and cost
 
 	measure 'HGV Delay Cost per Month (GBP)' = DIVIDE([HGV Delay Cost (GBP)], [Months In View])
 		formatString: £#,0
-		displayFolder: Cost model
+		displayFolder: Delay and cost
+
+	/// Delay hours divided by the km of road in view (each direction counted separately), so short and long sections can be compared.
+	measure 'HGV Delay Hours per Km' = DIVIDE([HGV Delay Hours], SUM(dim_site[section_km]))
+		formatString: #,0
+		displayFolder: Delay and cost
 
 	/// 1 = site with the most HGVs in slow traffic.
 	measure 'Site Rank by HGVs In Slow Traffic' = RANKX(ALL(dim_site[site_name]), [HGVs In Slow Traffic], , DESC, DENSE)

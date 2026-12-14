@@ -18,8 +18,15 @@
 - About 1.6% of rows have length classes that differ from the total by 1 or 2 vehicles, 0.004% of volume. Ignored.
 - Bank holidays are not treated specially. They count as weekdays when they fall on a weekday.
 
+## Delay and cost model
+- **Delay hours.** For each slow quarter-hour, HGVs × section length (miles) × (1 / max(speed, 10 mph) − 1 / 60 mph). The 60 mph reference is the statutory HGV motorway limit. Quarter-hours at or above 50 mph add nothing. The calculation is done in `scripts/03_clean.py` and stored as `hgv_delay_hours` on the hourly fact.
+- **Section length.** The straight-line distance between the OpenStreetMap junction positions (`dim_site[section_km]`). It is shorter than the road, so delay is understated.
+- **Value of time.** £87.29 per vehicle-hour for other goods vehicles, 2026, 2023 prices, from the DfT page "Forthcoming change: new method to uprate the freight value of travel time" (TAG data book table A1.3.1, existing series). I did not check it against the data book itself. The new series gives £86.93.
+- **Result.** 96,303 HGV delay hours, 3.3 minutes per HGV in slow traffic, £8.4 million over the year. The measure `Value of HGV Time (GBP per hour)` holds the rate, so it is one place to change.
+
 ## Limits to state in the write-up
 - Counts are at detectors, not unique vehicles. A lorry passing several sites is counted at each.
-- Slow-traffic HGV counts are a **proxy** for delay, not a measured delay.
-- **The cost model rests on two placeholder assumptions** (`Assumed Delay Minutes per Slow HGV` = 3, `Assumed Value per HGV Hour (GBP)` = 40). They are not sourced. Replace them with documented values (for example DfT TAG data book) before quoting any cost.
+- HGV is a length proxy. Slow-traffic delay is modelled from speed and volume, not measured journey times.
+- The cost covers HGV time only, and is a floor because of straight-line section lengths.
+- Variable speed limits can look like congestion in this data.
 - One site per section stands in for the whole section.

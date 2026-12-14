@@ -46,7 +46,7 @@ With no filters, a card for each measure must match `docs/expected_values.md` (f
 1. **When:** line chart of `HGV Share` by `dim_hour[hour_label]`, split by `dim_site[direction]`.
 2. **Where:** map of sites sized by `HGVs In Slow Traffic`, plus a bar of the worst sites using `Site Rank by HGVs In Slow Traffic` as a top-3 filter.
 3. **Weekday vs weekend:** clustered column of `HGV Share` by `dim_date[Day Type]`, and by hour.
-4. **Cost:** `HGV Delay Cost per Month (GBP)` by site, with the two assumptions shown on the page and clearly labelled as placeholders until you replace them.
+4. **Cost:** `HGV Delay Cost per Month (GBP)` by site, with the value of HGV time (£87.29 per hour, DfT) shown on the page.
 
 ## 8. Save and share
 Save as `powerbi\M1_Freight.pbix`. Export PDF and screenshots. Public sharing needs a Pro licence.

@@ -16,20 +16,21 @@ sites = {r["site_id"]: r for r in csv.DictReader(open(CLEAN / "dim_site.csv"))}
 tot = collections.Counter(); site_slow = collections.Counter(); hr = collections.defaultdict(lambda: [0, 0]); dt_ = collections.defaultdict(lambda: [0, 0])
 for r in csv.DictReader(open(CLEAN / "fact_traffic_hourly.csv")):
     v, h, hs = int(r["vehicles"]), int(r["hgv"]), int(r["hgv_slow"])
-    tot["v"] += v; tot["h"] += h; tot["hs"] += hs; tot["si"] += int(r["slow_intervals"]); tot["i"] += int(r["intervals"])
+    tot["v"] += v; tot["h"] += h; tot["hs"] += hs; tot["dh"] += float(r["hgv_delay_hours"]); tot["si"] += int(r["slow_intervals"]); tot["i"] += int(r["intervals"])
     site_slow[sites[r["site_id"]]["site_name"]] += hs
     hr[int(r["hour"])][0] += v; hr[int(r["hour"])][1] += h
     k = "Weekend" if dt.date.fromisoformat(r["date"]).weekday() >= 5 else "Weekday"
     dt_[k][0] += v; dt_[k][1] += h
-cost_hours = tot["hs"] * 3 / 60
+VALUE_PER_HOUR = 87.29  # DfT TAG, OGV, 2026, 2023 prices
 e = ["# Expected values for testing the DAX", "",
      "Computed directly from `data/clean/fact_traffic_hourly.csv` with Python, independent of the model. With no filters applied, the model must show:", "",
      "| Measure | Expected |", "|---|---:|",
      f"| Vehicles | {tot['v']:,} |", f"| HGVs | {tot['h']:,} |", f"| HGV Share | {tot['h']/tot['v']:.1%} |",
      f"| Slow Share of Quarter-Hours | {tot['si']/tot['i']:.2%} |", f"| HGVs In Slow Traffic | {tot['hs']:,} |",
      f"| Weekday HGV Share | {dt_['Weekday'][1]/dt_['Weekday'][0]:.1%} |", f"| Weekend HGV Share | {dt_['Weekend'][1]/dt_['Weekend'][0]:.1%} |",
-     f"| HGV Delay Hours (3 min placeholder) | {cost_hours:,.0f} |", f"| HGV Delay Cost (GBP, 3 min and £40/h placeholders) | £{cost_hours*40:,.0f} |",
-     f"| HGV Delay Cost per Month (12 months) | £{cost_hours*40/12:,.0f} |", "",
+     f"| HGV Delay Hours | {tot['dh']:,.0f} |", f"| Avg Delay per Slow HGV (min) | {tot['dh']*60/tot['hs']:.1f} |",
+     f"| HGV Delay Cost (GBP, at £{VALUE_PER_HOUR}/h) | £{tot['dh']*VALUE_PER_HOUR:,.0f} |",
+     f"| HGV Delay Cost per Month (12 months) | £{tot['dh']*VALUE_PER_HOUR/12:,.0f} |", "",
      "HGV share by hour (all sites, all days):", "", "| Hour | HGV Share |", "|---|---:|"]
 e += [f"| {h:02d}:00 | {hr[h][1]/hr[h][0]:.1%} |" for h in (3, 8, 12, 17, 22)]
 e += ["", "Top 3 sites by HGVs In Slow Traffic (should rank 1 to 3):", "", "| Rank | Site | HGVs In Slow Traffic |", "|---|---|---:|"]

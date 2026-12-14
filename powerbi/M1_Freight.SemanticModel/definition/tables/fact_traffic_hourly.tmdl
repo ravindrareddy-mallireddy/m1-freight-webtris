@@ -67,12 +67,18 @@ table fact_traffic_hourly
 		summarizeBy: none
 		sourceColumn: vehicles_slow
 
+	column hgv_delay_hours
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: hgv_delay_hours
+
 	partition fact_traffic_hourly = m
 		mode: import
 		source =
 			let
 				Source = Csv.Document(File.Contents(DataFolder & "fact_traffic_hourly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				Typed = Table.TransformColumnTypes(Promoted, {{"site_id", type text}, {"date", type date}, {"hour", Int64.Type}, {"vehicles", Int64.Type}, {"hgv", Int64.Type}, {"hgv_large", Int64.Type}, {"speed_x_vehicles", Int64.Type}, {"intervals", Int64.Type}, {"slow_intervals", Int64.Type}, {"hgv_slow", Int64.Type}, {"vehicles_slow", Int64.Type}}, "en-US")
+				Typed = Table.TransformColumnTypes(Promoted, {{"site_id", type text}, {"date", type date}, {"hour", Int64.Type}, {"vehicles", Int64.Type}, {"hgv", Int64.Type}, {"hgv_large", Int64.Type}, {"speed_x_vehicles", Int64.Type}, {"intervals", Int64.Type}, {"slow_intervals", Int64.Type}, {"hgv_slow", Int64.Type}, {"vehicles_slow", Int64.Type}, {"hgv_delay_hours", type number}}, "en-US")
 			in
 				Typed

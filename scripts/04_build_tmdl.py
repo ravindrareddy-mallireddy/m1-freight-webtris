@@ -11,12 +11,12 @@ MI, MT, MN = "Int64.Type", "type text", "type number"
 m.csv_table("fact_traffic_hourly", "fact_traffic_hourly.csv",
             [("site_id", S, MT), ("date", "dateTime", "type date"), ("hour", I, MI), ("vehicles", I, MI), ("hgv", I, MI),
              ("hgv_large", I, MI), ("speed_x_vehicles", I, MI), ("intervals", I, MI), ("slow_intervals", I, MI),
-             ("hgv_slow", I, MI), ("vehicles_slow", I, MI)],
-            hidden_cols={c for c in ["site_id", "date", "hour", "vehicles", "hgv", "hgv_large", "speed_x_vehicles", "intervals", "slow_intervals", "hgv_slow", "vehicles_slow"]},
+             ("hgv_slow", I, MI), ("vehicles_slow", I, MI), ("hgv_delay_hours", D, MN)],
+            hidden_cols={c for c in ["site_id", "date", "hour", "vehicles", "hgv", "hgv_large", "speed_x_vehicles", "intervals", "slow_intervals", "hgv_slow", "vehicles_slow", "hgv_delay_hours"]},
             formats={"date": "dd mmm yyyy"})
 m.csv_table("dim_site", "dim_site.csv",
             [("site_id", S, MT), ("site_name", S, MT), ("direction", S, MT), ("section", S, MT), ("section_order", I, MI),
-             ("latitude", D, MN), ("longitude", D, MN)],
+             ("latitude", D, MN), ("longitude", D, MN), ("section_km", D, MN)],
             keys={"site_id"}, hidden_cols={"section_order"}, sorts={"section": "section_order"},
             categories={"latitude": "Latitude", "longitude": "Longitude"}, formats={"latitude": "0.00000", "longitude": "0.00000"})
 m.csv_table("dim_hour", "dim_hour.csv", [("hour", I, MI), ("hour_label", S, MT), ("period", S, MT)],
@@ -55,11 +55,12 @@ m.measures_table([
  ("Weekday HGV Share", 'CALCULATE([HGV Share], dim_date[Day Type] = "Weekday")', "0.0%", "Weekday vs weekend", None),
  ("Weekend HGV Share", 'CALCULATE([HGV Share], dim_date[Day Type] = "Weekend")', "0.0%", "Weekday vs weekend", None),
  ("Weekend minus Weekday HGV Share", "[Weekend HGV Share] - [Weekday HGV Share]", "+0.0%;-0.0%;0.0%", "Weekday vs weekend", "Percentage points; negative means freight is a smaller share of weekend traffic."),
- ("Assumed Delay Minutes per Slow HGV", "3", "0.0", "Cost model", "PLACEHOLDER ASSUMPTION. Minutes of delay per HGV that passes in a slow quarter-hour. Replace with a sourced or measured value before publishing."),
- ("Assumed Value per HGV Hour (GBP)", "40", "#,0.00", "Cost model", "PLACEHOLDER ASSUMPTION. Replace with a sourced figure (for example from DfT TAG data book) before publishing."),
- ("HGV Delay Hours", "[HGVs In Slow Traffic] * [Assumed Delay Minutes per Slow HGV] / 60", "#,0", "Cost model", None),
- ("HGV Delay Cost (GBP)", "[HGV Delay Hours] * [Assumed Value per HGV Hour (GBP)]", "£#,0", "Cost model", "Illustrative: depends entirely on the two assumptions above."),
- ("HGV Delay Cost per Month (GBP)", "DIVIDE([HGV Delay Cost (GBP)], [Months In View])", "£#,0", "Cost model", None),
+ ("HGV Delay Hours", f"SUM({F}[hgv_delay_hours])", "#,0", "Delay and cost", "Estimated hours lost by HGVs in quarter-hours slower than 50 mph: HGVs x section length x (1/speed - 1/60 mph). Straight-line section length; speeds under 10 mph count as 10."),
+ ("Avg Delay per Slow HGV (min)", "DIVIDE([HGV Delay Hours] * 60, [HGVs In Slow Traffic])", "0.0", "Delay and cost", "Measured from speeds, not assumed."),
+ ("Value of HGV Time (GBP per hour)", "87.29", "£#,0.00", "Delay and cost", "DfT TAG value of travel time for OGVs, 2026, 2023 prices (combined OGV figure, covers driver, vehicle and goods time). See docs/data_notes.md for the source."),
+ ("HGV Delay Cost (GBP)", "[HGV Delay Hours] * [Value of HGV Time (GBP per hour)]", "£#,0", "Delay and cost", "Estimate. Depends on the 50 mph slow threshold and the 60 mph reference speed."),
+ ("HGV Delay Cost per Month (GBP)", "DIVIDE([HGV Delay Cost (GBP)], [Months In View])", "£#,0", "Delay and cost", None),
+ ("HGV Delay Hours per Km", "DIVIDE([HGV Delay Hours], SUM(dim_site[section_km]))", "#,0", "Delay and cost", "Delay hours divided by the km of road in view (each direction counted separately), so short and long sections can be compared."),
  ("Site Rank by HGVs In Slow Traffic", "RANKX(ALL(dim_site[site_name]), [HGVs In Slow Traffic], , DESC, DENSE)", "0", "Ranking", "1 = site with the most HGVs in slow traffic."),
 ])
 m.finish([
