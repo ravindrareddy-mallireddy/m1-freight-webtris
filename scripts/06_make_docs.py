@@ -21,7 +21,7 @@ for r in csv.DictReader(open(CLEAN / "fact_traffic_hourly.csv")):
     hr[int(r["hour"])][0] += v; hr[int(r["hour"])][1] += h
     k = "Weekend" if dt.date.fromisoformat(r["date"]).weekday() >= 5 else "Weekday"
     dt_[k][0] += v; dt_[k][1] += h
-VALUE_PER_HOUR = 87.29  # DfT TAG, OGV, 2026, 2023 prices
+VALUE_PER_HOUR = 89.09  # TAG data book A1.3.1 v2.03 OGV £86.48 (2023) uplifted 1.5%/yr to 2025
 e = ["# Expected values for testing the DAX", "",
      "Computed directly from `data/clean/fact_traffic_hourly.csv` with Python, independent of the model. With no filters applied, the model must show:", "",
      "| Measure | Expected |", "|---|---:|",

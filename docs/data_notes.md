@@ -21,8 +21,8 @@
 ## Delay and cost model
 - **Delay hours.** For each slow quarter-hour, HGVs × section length (miles) × (1 / max(speed, 10 mph) − 1 / 60 mph). The 60 mph reference is the statutory HGV motorway limit. Quarter-hours at or above 50 mph add nothing. The calculation is done in `scripts/03_clean.py` and stored as `hgv_delay_hours` on the hourly fact.
 - **Section length.** The straight-line distance between the OpenStreetMap junction positions (`dim_site[section_km]`). It is shorter than the road, so delay is understated.
-- **Value of time.** £87.29 per vehicle-hour for other goods vehicles, 2026, 2023 prices, from the DfT page "Forthcoming change: new method to uprate the freight value of travel time" (TAG data book table A1.3.1, existing series). I did not check it against the data book itself. The new series gives £86.93.
-- **Result.** 96,303 HGV delay hours, 3.3 minutes per HGV in slow traffic, £8.4 million over the year. The measure `Value of HGV Time (GBP per hour)` holds the rate, so it is one place to change.
+- **Value of time.** Taken from the DfT TAG data book, table A1.3.1 (v2.03, May 2026): £86.48 per hour for other goods vehicles, 2023 prices and values, uplifted at the 1.5% a year the table sets, which gives £89.09 for 2025. I read it from the data book spreadsheet itself. A DfT forthcoming-change notice proposes a new uprating method; its 2026 figures (£87.29 existing, £86.93 new, 2023 prices) are within about 2% of this.
+- **Result.** 96,303 HGV delay hours, 3.3 minutes per HGV in slow traffic, £8.6 million over the year. The measure `Value of HGV Time (GBP per hour)` holds the rate, so it is one place to change.
 
 ## Limits to state in the write-up
 - Counts are at detectors, not unique vehicles. A lorry passing several sites is counted at each.

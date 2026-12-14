@@ -34,10 +34,12 @@ Step 1 is slow because it probes candidate sites. The committed `data/clean/dim_
 - [x] Data downloaded and cleaned
 - [x] Semantic model written (TMDL) and checked statically
 - [x] Model built and tested in Power BI Web; headline numbers match an independent Python check
-- [x] Report: two pages (Overview, When and where), screenshots in `docs/screenshots/`
+- [x] Report: three pages (Overview, When and where, Weekday and cost), screenshots in `docs/screenshots/`
 - [x] One-page write-up (`docs/one_page_writeup.md`)
 - [x] Cost value sourced from DfT (see `docs/data_notes.md`)
 
 ![Overview](docs/screenshots/01_overview.jpg)
+![When and where](docs/screenshots/02_when_and_where.jpg)
+![Weekday and cost](docs/screenshots/03_weekday_and_cost.jpg)
 
 I built the report in Power BI Web on a free licence, so it can't be published to the web. `docs/windows_setup.md` is the Desktop route.

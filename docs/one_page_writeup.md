@@ -7,14 +7,15 @@
 **What I did.**
 - Chose the sites by probing monthly data completeness, then built an hourly fact table and a small star schema (site, hour, date).
 - Wrote 22 DAX measures for HGV share, slow share and delay. A slow quarter-hour is an average speed under 50 mph. HGV delay hours = HGVs × section length × (1/actual speed − 1/60 mph), for slow quarter-hours only.
-- Valued the delay at the DfT TAG value of time for other goods vehicles, £87.29 per vehicle-hour (2023 prices). Built the report in Power BI Web and checked every headline number against an independent Python calculation.
+- Valued the delay at the DfT TAG value of time for other goods vehicles, £89.09 per vehicle-hour (2023 prices, uplifted to 2025). Built the report in Power BI Web and checked every headline number against an independent Python calculation.
 
 ![Overview](screenshots/01_overview.jpg)
 ![When and where](screenshots/02_when_and_where.jpg)
+![Weekday and cost](screenshots/03_weekday_and_cost.jpg)
 
 **What I found.**
 1. **Freight is not evenly spread through the day.** HGVs are 21.3% of detector counts (76.1 million of 356.6 million), 24.6% on weekdays and 11.4% at weekends. The share peaks at 50% at 03:00 and falls to 14% at 17:00.
-2. **Delay is small in share but large in hours.** Only 1.9% of quarter-hours are slow, but that is 96,303 HGV delay hours, about 3.3 minutes per HGV caught in slow traffic, worth roughly £8.4 million (£0.7 million a month). It peaks at 16:00 (11,124 hours), on Fridays (22,847 hours against 3,109 on Sundays), and in November 2025 (12,134 hours against 5,215 in February 2026).
+2. **Delay is small in share but large in hours.** Only 1.9% of quarter-hours are slow, but that is 96,303 HGV delay hours, about 3.3 minutes per HGV caught in slow traffic, worth roughly £8.6 million (£0.7 million a month). It peaks at 16:00 (11,124 hours), on Fridays (22,847 hours against 3,109 on Sundays), and in November 2025 (12,134 hours against 5,215 in February 2026).
 3. **Two sections carry the most delay.** J28-J29 northbound has the most (10,465 hours), with J24A-J25 close behind in both directions (10,407 southbound, 10,148 northbound). J29-J29A southbound is slow most often (2.7% of quarter-hours).
 
 **What I would do about it.**
@@ -25,7 +26,7 @@
 - HGV is a length proxy (over 660 cm), so coaches and large vans are in. Detector counts are not unique vehicles.
 - One site stands in for each section, and section length is the straight line between junctions, which understates road length. The delay and cost are therefore a floor, not a precise figure.
 - The model uses a 60 mph free-flow reference (the HGV motorway limit). Variable speed limits on smart motorway sections also give slow readings that are not congestion, and I cannot tell the two apart. This may explain the second bump at 21:00 to 22:00.
-- The £87.29 comes from a DfT notice about the freight value of time. I did not check it against the TAG data book itself. It values lost HGV time only, not fuel, reliability or the cost to the goods carried.
+- The £89.09 is £86.48 from TAG data book table A1.3.1 (v2.03) uplifted by 1.5% a year to 2025, as the data book directs. I checked it against the data book itself. DfT has proposed a new uprating method; it would change the rate by about 1%. The value covers lost HGV time only, not fuel, reliability or the cost to the goods carried.
 - The report lives in Power BI Web on a free licence, so it can't be published. Screenshots are in `docs/screenshots/`.
 
 **Contact.** Ravindra Reddy Mallireddy. Code, model and method: this repository.

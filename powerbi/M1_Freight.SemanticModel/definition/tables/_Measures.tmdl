@@ -78,14 +78,14 @@ table _Measures
 		formatString: 0.0
 		displayFolder: Delay and cost
 
-	/// DfT TAG value of travel time for OGVs, 2026, 2023 prices (combined OGV figure, covers driver, vehicle and goods time). See docs/data_notes.md for the source.
-	measure 'Value of HGV Time (GBP per hour)' = 87.29
+	/// DfT TAG value of travel time for OGVs, table A1.3.1 v2.03: £86.48 at 2023 values, uplifted 1.5% a year to 2025 (combined OGV figure, covers driver, vehicle and goods time). See docs/data_notes.md for the source.
+	measure 'Value of HGV Time (GBP per hour)' = 89.09
 		formatString: £#,0.00
 		displayFolder: Delay and cost
 
 	/// Estimate. Depends on the 50 mph slow threshold and the 60 mph reference speed.
 	measure 'HGV Delay Cost (GBP)' = [HGV Delay Hours] * [Value of HGV Time (GBP per hour)]
-		formatString: £#,0
+		formatString: £#,0.0
 		displayFolder: Delay and cost
 
 	measure 'HGV Delay Cost per Month (GBP)' = DIVIDE([HGV Delay Cost (GBP)], [Months In View])

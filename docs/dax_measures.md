@@ -125,9 +125,9 @@ Avg Delay per Slow HGV (min) = DIVIDE([HGV Delay Hours] * 60, [HGVs In Slow Traf
 ## Value of HGV Time (GBP per hour)
 
 ```dax
-Value of HGV Time (GBP per hour) = 87.29
+Value of HGV Time (GBP per hour) = 89.09
 ```
-- Format: `£#,0.00`  |  Display folder: Delay and cost  |  DfT TAG value of travel time for OGVs, 2026, 2023 prices (combined OGV figure, covers driver, vehicle and goods time). See docs/data_notes.md for the source.
+- Format: `£#,0.00`  |  Display folder: Delay and cost  |  DfT TAG value of travel time for OGVs, table A1.3.1 v2.03: £86.48 at 2023 values, uplifted 1.5% a year to 2025 (combined OGV figure, covers driver, vehicle and goods time). See docs/data_notes.md for the source.
 
 ## HGV Delay Cost (GBP)
 
