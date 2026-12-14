@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 *.pbix.bak
 powerbi/M1_Freight_data.xlsx
+.vercel

@@ -1,6 +1,6 @@
 # M1 freight between J24 and J30
 
-**Live interactive version:** https://data-projects-showcase.vercel.app/freight (explore the traffic data in the browser). The code for it is in `site/`: plain HTML, CSS and JavaScript with SVG charts, no build step. Open `site/index.html` through any static server, for example `python3 -m http.server` inside that folder.
+**Live interactive version:** https://m1-freight-j24-j30.vercel.app (explore the traffic data in the browser). The code for it is in `site/`: plain HTML, CSS and JavaScript with SVG charts, no build step. Open `site/index.html` through any static server, for example `python3 -m http.server` inside that folder.
 
 Power BI portfolio project 3 of 3. A one-page write-up is in `docs/one_page_writeup.md`.
 
