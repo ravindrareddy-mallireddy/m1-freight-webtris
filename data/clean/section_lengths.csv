@@ -1,0 +1,17 @@
+section,direction,road_km
+J24-J24A,Northbound,1.442
+J24A-J25,Northbound,6.552
+J25-J26,Northbound,9.709
+J26-J27,Northbound,8.869
+J27-J28,Northbound,5.564
+J28-J29,Northbound,11.202
+J29-J29A,Northbound,5.304
+J29A-J30,Northbound,5.205
+J24-J24A,Southbound,1.484
+J24A-J25,Southbound,6.655
+J25-J26,Southbound,9.528
+J26-J27,Southbound,8.932
+J27-J28,Southbound,5.577
+J28-J29,Southbound,11.172
+J29-J29A,Southbound,5.301
+J29A-J30,Southbound,5.217

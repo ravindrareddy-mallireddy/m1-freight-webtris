@@ -8,7 +8,7 @@ Definitions (also in docs/data_notes.md):
 - A "slow" quarter-hour is one whose average speed is below SLOW_MPH.
 - Rows with a missing count or speed are dropped and counted in the quality log.
 - HGV delay hours: for each slow quarter-hour, HGVs x section length x (1/speed - 1/60 mph). The section length is
-  the straight-line distance between the two junctions (so it slightly understates road length). Speeds under 10 mph
+  the road distance along that carriageway between the two junctions, from OpenStreetMap (data/clean/section_lengths.csv). Speeds under 10 mph
   count as 10. Quarter-hours at 50 mph or faster add no delay.
 Output: data/clean/fact_traffic_hourly.csv, dim_hour.csv, data_quality.csv.
 """
@@ -31,9 +31,9 @@ def km(a, b):
 
 
 def section_lengths():
-    """Length in km of each junction-to-junction section, from the OpenStreetMap junction positions."""
-    j = {r["junction"]: (float(r["latitude"]), float(r["longitude"])) for r in csv.DictReader(open(OUT / "junctions.csv"))}
-    return lambda section: km(j[section.split("-")[0].lstrip("J")], j[section.split("-")[1].lstrip("J")])
+    """Road length in km of each junction-to-junction section and direction (see 01b_road_lengths.py)."""
+    rows = {(r["section"], r["direction"]): float(r["road_km"]) for r in csv.DictReader(open(OUT / "section_lengths.csv"))}
+    return lambda section, direction: rows[(section, direction)]
 
 
 def num(v):
@@ -45,7 +45,7 @@ def main():
     sites = {r["site_id"]: r for r in csv.DictReader(open(OUT / "dim_site.csv"))}
     seclen = section_lengths()
     for r in sites.values():
-        r["section_km"] = round(seclen(r["section"]), 3)
+        r["section_km"] = round(seclen(r["section"], r["direction"]), 3)
     with open(OUT / "dim_site.csv", "w", newline="") as f:  # adds section_km; safe to rerun
         cols = ["site_id", "site_name", "direction", "section", "section_order", "latitude", "longitude", "section_km"]
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(sites.values())

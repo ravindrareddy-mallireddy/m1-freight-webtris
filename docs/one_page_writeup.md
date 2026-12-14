@@ -15,8 +15,8 @@
 
 **What I found.**
 1. **Freight is not evenly spread through the day.** HGVs are 21.3% of detector counts (76.1 million of 356.6 million), 24.6% on weekdays and 11.4% at weekends. The share peaks at 50% at 03:00 and falls to 14% at 17:00.
-2. **Delay is small in share but large in hours.** Only 1.9% of quarter-hours are slow, but that is 96,303 HGV delay hours, about 3.3 minutes per HGV caught in slow traffic, worth roughly £8.6 million (£0.7 million a month). It peaks at 16:00 (11,124 hours), on Fridays (22,847 hours against 3,109 on Sundays), and in November 2025 (12,134 hours against 5,215 in February 2026).
-3. **Two sections carry the most delay.** J28-J29 northbound has the most (10,465 hours), with J24A-J25 close behind in both directions (10,407 southbound, 10,148 northbound). J29-J29A southbound is slow most often (2.7% of quarter-hours).
+2. **Delay is small in share but large in hours.** Only 1.9% of quarter-hours are slow, but that is 99,765 HGV delay hours, about 3.4 minutes per HGV caught in slow traffic, worth roughly £8.9 million (£0.74 million a month). It peaks at 16:00 (11,501 hours), on Fridays (23,668 hours against 3,220 on Sundays), and in November 2025 (12,562 hours against 5,410 in February 2026).
+3. **Two sections carry the most delay.** J24A-J25 southbound has the most (11,081 hours), with J28-J29 northbound (10,909) and J24A-J25 northbound (10,639) close behind. The short J24-J24A section is slow most often (3.0% northbound, 3.1% southbound of quarter-hours), but at 1.4 km it adds few delay hours.
 
 **What I would do about it.**
 - Move flexible deliveries out of 15:00 to 18:00 and off Fridays where the schedule allows. That removes the hours with the most delay.
@@ -24,7 +24,7 @@
 
 **What is weak.**
 - HGV is a length proxy (over 660 cm), so coaches and large vans are in. Detector counts are not unique vehicles.
-- One site stands in for each section, and section length is the straight line between junctions, which understates road length. The delay and cost are therefore a floor, not a precise figure.
+- One site stands in for each section, and section length is the road distance between junctions along that carriageway, from OpenStreetMap. Junction positions sit on the slip roads, so each length can be off by a few percent. The delay and cost are estimates, not a precise figure.
 - The model uses a 60 mph free-flow reference (the HGV motorway limit). Variable speed limits on smart motorway sections also give slow readings that are not congestion, and I cannot tell the two apart. This may explain the second bump at 21:00 to 22:00.
 - The £89.09 is £86.48 from TAG data book table A1.3.1 (v2.03) uplifted by 1.5% a year to 2025, as the data book directs. I checked it against the data book itself. DfT has proposed a new uprating method; it would change the rate by about 1%. The value covers lost HGV time only, not fuel, reliability or the cost to the goods carried.
 - The report lives in Power BI Web on a free licence, so it can't be published. Screenshots are in `docs/screenshots/`.

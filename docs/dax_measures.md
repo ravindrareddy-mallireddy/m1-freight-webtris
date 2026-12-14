@@ -134,7 +134,7 @@ Value of HGV Time (GBP per hour) = 89.09
 ```dax
 HGV Delay Cost (GBP) = [HGV Delay Hours] * [Value of HGV Time (GBP per hour)]
 ```
-- Format: `£#,0`  |  Display folder: Delay and cost  |  Estimate. Depends on the 50 mph slow threshold and the 60 mph reference speed.
+- Format: `£#,0.0`  |  Display folder: Delay and cost  |  Estimate. Depends on the 50 mph slow threshold and the 60 mph reference speed.
 
 ## HGV Delay Cost per Month (GBP)
 

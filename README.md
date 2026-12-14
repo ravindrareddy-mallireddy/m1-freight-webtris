@@ -20,6 +20,7 @@ Power BI portfolio project 3 of 3. A one-page write-up is in `docs/one_page_writ
 ## Run it
 ```bash
 python3 scripts/01_find_sites.py   # picks sites (needs internet; 10-20 minutes)
+python3 scripts/01b_road_lengths.py # road length of each section from OpenStreetMap (needs internet)
 python3 scripts/02_download.py     # downloads (resumable)
 python3 scripts/03_clean.py
 python3 scripts/04_build_tmdl.py
