@@ -11,7 +11,6 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLEAN = ROOT / "data" / "clean"
 TABLES = ["fact_traffic_hourly", "dim_site", "dim_hour"]
-TEXT = {"property_id_text"}
 
 
 def num(v):

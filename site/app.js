@@ -71,8 +71,7 @@
     });
   }
 
-  /* ================= PROJECT 3 ================= */
-  const hasF = !!$("#fr-tiles");
+  /* ---------- M1 freight charts ---------- */
   const FS = { dir: "all", day: "all" };
   document.querySelectorAll('input[name="dir"]').forEach((r) => r.addEventListener("change", () => { FS.dir = r.value; renderFr(); }));
   document.querySelectorAll('input[name="daytype"]').forEach((r) => r.addEventListener("change", () => { FS.day = r.value; renderFr(); }));
@@ -87,7 +86,9 @@
     const W = Math.max(300, host.clientWidth), H = 250, L = 46, R = 8, T = 12, B = 30;
     const top = nice(Math.max(...vals, 1e-9) * 1.08);
     const bw = (W - L - R) / vals.length;
-    const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "presentation" }, host);
+    let every = tickEvery; while (every * bw < 40) every *= 2; // keep axis labels from overlapping on narrow screens
+    const title = host.closest("figure")?.querySelector(".ptitle")?.textContent || "";
+    const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": title }, host);
     const g = svg("g", { class: "grid" }, s), ax = svg("g", { class: "axis" }, s);
     for (let k = 0; k <= 4; k++) {
       const v = (top * k) / 4, yy = T + (1 - v / top) * (H - T - B);
@@ -99,7 +100,7 @@
       const bh = (v / top) * (H - T - B), x = L + i * bw + bw * 0.15, w = bw * 0.7, y = H - B - bh;
       const r = svg("rect", { x, y, width: w, height: Math.max(0.5, bh), rx: 2, fill: BLUE, tabindex: 0, "aria-label": labels[i] + ": " + f(v) }, s);
       attachTip(r, (ev) => showTip(ev, labels[i], [[unit, f(v)]]));
-      if (i % tickEvery === 0) { const t = svg("text", { x: x + w / 2, y: H - 10, "text-anchor": "middle" }, ax); t.textContent = labels[i].length > 6 ? labels[i].replace(/ 20(\d\d)$/, " $1") : labels[i].slice(0, 5); }
+      if (i % every === 0) { const t = svg("text", { x: x + w / 2, y: H - 10, "text-anchor": "middle" }, ax); t.textContent = labels[i].length > 6 ? labels[i].replace(/ 20(\d\d)$/, " $1") : labels[i].slice(0, 5); }
     });
   }
 
@@ -119,7 +120,7 @@
     colChart($("#fr-hgv"), hl, hour.map((a) => (a.veh ? a.hgv / a.veh : 0)), (v, ax) => pct(v, ax ? 0 : 1), "HGV share", 3);
     colChart($("#fr-hour"), hl, hour.map((a) => a.dl), (v) => fmt(v), "HGV delay hours", 3);
     colChart($("#fr-mon"), M.months.map((m) => monthLabel(m, true)), mon.map((a) => a.dl), (v) => fmt(v), "HGV delay hours", 2);
-    const rows = M.sections.map((n, i) => ({ name: n, value: sec[i].dl, label: fmt(sec[i].dl), tip: [n, [["HGV delay hours", fmt(sec[i].dl)], ["Slow quarter-hours", pct(sec[i].slow / sec[i].iv, 2)], ["HGV share", pct(sec[i].hgv / sec[i].veh)], ["Section length", M.km[i].toFixed(1) + " km (straight line)"]]] }));
+    const rows = M.sections.map((n, i) => ({ name: n, value: sec[i].dl, label: fmt(sec[i].dl), tip: [n, [["HGV delay hours", fmt(sec[i].dl)], ["Slow quarter-hours", pct(sec[i].slow / sec[i].iv, 2)], ["HGV share", pct(sec[i].hgv / sec[i].veh)], ["Section length", M.km[i].toFixed(1) + " km by road (mean of both directions)"]]] }));
     hbar($("#fr-sec"), rows, Math.max(1, ...rows.map((r) => r.value)));
   }
 

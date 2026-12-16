@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M1 freight between J24 and J30 | Ravindra Reddy Mallireddy</title>
-<meta name="description" content="Interactive look at a year of M1 traffic counts between J24 and J30: HGV share, slow traffic and modelled delay cost.">
+<meta name="description" content="A year of National Highways traffic data on the M1 between J24 and J30: when HGVs slow down, where, and what the lost time is worth.">
+<link rel="canonical" href="https://m1-freight-j24-j30.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M1 freight between J24 and J30">
+<meta property="og:description" content="A year of National Highways traffic data on the M1 between J24 and J30: when HGVs slow down, where, and what the lost time is worth.">
+<meta property="og:url" content="https://m1-freight-j24-j30.vercel.app/">
+<meta property="og:image" content="https://m1-freight-j24-j30.vercel.app/assets/m1_01_overview.jpg">
+<meta property="og:image:alt" content="Power BI report page with HGV share, delay hours by section and by hour, and a delay cost of 8.9 million pounds">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#005eb8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23005eb8'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3EM1%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,8 +23,9 @@
 <main id="main">
 <section class="project wrap first" id="m1" aria-labelledby="m1-h">
   <div class="p-head">
-    <h2 id="m1-h">Where and when does M1 freight slow down between J24 and J30?</h2>
+    <h1 id="m1-h">Where and when does M1 freight slow down between J24 and J30?</h1>
     <p class="lede">The question: when and where do lorries lose time on the M1 around Nottingham and Derby, and what is that time worth? The data is National Highways WebTRIS: 15-minute counts and average speeds from 16 monitoring sites (one per junction-to-junction section, per direction), July 2025 to June 2026. Use the filters; every chart responds.</p>
+    <p class="code-link"><a href="https://github.com/ravindrareddy-mallireddy/m1-freight-webtris">Code, Power BI model and write-up on GitHub</a></p>
   </div>
 
   <div class="filters" role="group" aria-label="Filters">
@@ -45,7 +56,7 @@
 
   <div class="grid2">
     <figure class="panel">
-      <figcaption><span class="ptitle">HGV delay hours, by section</span><span class="psub">Road length between junctions, from OpenStreetMap</span></figcaption>
+      <figcaption><span class="ptitle">HGV delay hours, by section</span><span class="psub">Both directions added together. Hover or focus a bar for the section length and slow share</span></figcaption>
       <div id="fr-sec" class="hbars"></div>
     </figure>
     <figure class="panel">
@@ -55,22 +66,22 @@
   </div>
 
   <aside class="note">
-    <h3>How the delay and cost are worked out</h3>
-    <p>For each quarter-hour with an average speed under 50 mph, delay hours = HGVs &times; section length &times; (1 / actual speed &minus; 1 / 60 mph). 60 mph is the HGV motorway limit. The value is &pound;89.09 per vehicle-hour: the DfT TAG data book (table A1.3.1, v2.03) gives &pound;86.48 for other goods vehicles in 2023 prices, and the table is uplifted 1.5% a year, which gives 2025. It values lost HGV time only. Variable speed limits on smart motorway stretches also produce slow readings that are not congestion, and section lengths are road distances from OpenStreetMap with a few percent of error, so treat the totals as an estimate.</p>
+    <h2>How the delay and cost are worked out</h2>
+    <p>For each quarter-hour with an average speed under 50 mph, delay hours = HGVs &times; section length &times; (1 / actual speed &minus; 1 / 60 mph). 60 mph is the HGV motorway limit. The value is &pound;89.09 per vehicle-hour: the DfT TAG data book (table A1.3.1, v2.03) gives &pound;86.48 for other goods vehicles at 2023 values, uplifted 1.5% a year to 2025 as the data book directs. It values lost HGV time only. Most HGVs are limited to about 56 mph; with that as the reference the total is 8% lower. Variable speed limits on smart motorway stretches also produce slow readings that are not congestion, and section lengths are road distances from OpenStreetMap with a few percent of error, so treat the totals as an estimate.</p>
   </aside>
 
   <div class="shots">
-    <h3>The Power BI report</h3>
+    <h2>The Power BI report</h2>
     <div class="shot-row">
-      <button class="shot" data-src="assets/m1_01_overview.jpg" data-alt="Overview page of the M1 freight report"><img src="assets/m1_01_overview.jpg" alt="Overview page of the M1 freight report" loading="lazy"><span>Overview</span></button>
-      <button class="shot" data-src="assets/m1_02_when_and_where.jpg" data-alt="When and where page of the M1 freight report"><img src="assets/m1_02_when_and_where.jpg" alt="When and where page of the M1 freight report" loading="lazy"><span>When and where</span></button>
-      <button class="shot" data-src="assets/m1_03_weekday_and_cost.jpg" data-alt="Weekday and cost page of the M1 freight report"><img src="assets/m1_03_weekday_and_cost.jpg" alt="Weekday and cost page of the M1 freight report" loading="lazy"><span>Weekday and cost</span></button>
+      <button class="shot" data-src="assets/m1_01_overview.jpg" data-alt="Power BI overview page: HGV share 21.3%, slow quarter-hours 1.9%, 100K HGV delay hours, delay cost £8.9M, with delay hours by section and HGV share and delay hours by hour"><img src="assets/m1_01_overview.jpg" alt="Power BI overview page: HGV share 21.3%, slow quarter-hours 1.9%, 100K HGV delay hours, delay cost £8.9M, with delay hours by section and HGV share and delay hours by hour" loading="lazy"><span>Overview</span></button>
+      <button class="shot" data-src="assets/m1_02_when_and_where.jpg" data-alt="Power BI when and where page: HGV delay hours by day of week (highest on Wednesday and Friday), by month (peak in November 2025), and by section and direction"><img src="assets/m1_02_when_and_where.jpg" alt="Power BI when and where page: HGV delay hours by day of week (highest on Wednesday and Friday), by month (peak in November 2025), and by section and direction" loading="lazy"><span>When and where</span></button>
+      <button class="shot" data-src="assets/m1_03_weekday_and_cost.jpg" data-alt="Power BI weekday and cost page: HGV share by day of week (23 to 26% on weekdays, 10 to 12% at weekends) and HGV delay cost per month by section (highest for J24A-J25 and J28-J29)"><img src="assets/m1_03_weekday_and_cost.jpg" alt="Power BI weekday and cost page: HGV share by day of week (23 to 26% on weekdays, 10 to 12% at weekends) and HGV delay cost per month by section (highest for J24A-J25 and J28-J29)" loading="lazy"><span>Weekday and cost</span></button>
     </div>
   </div>
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p>Built by Ravindra Reddy Mallireddy. Data: National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated traffic counts and speeds appear on this page.</p>
+  <p>Built by Ravindra Reddy Mallireddy. Data: National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated traffic counts and speeds appear on this page. <a href="https://github.com/ravindrareddy-mallireddy/m1-freight-webtris">Source code on GitHub</a>.</p>
 </div></footer>
 
 <div class="tooltip" id="tip" role="status" hidden></div>

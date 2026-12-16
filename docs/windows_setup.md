@@ -4,7 +4,7 @@ Power BI Desktop is free and runs only on Windows. A free licence is enough to b
 
 ## 1. Get the project
 ```powershell
-git clone https://github.com/<your-account>/m1-freight-webtris.git
+git clone https://github.com/ravindrareddy-mallireddy/m1-freight-webtris.git
 ```
 The cleaned data is in `data\clean\` already.
 
@@ -40,7 +40,7 @@ Mark it as a date table on `Date`. Sort `Month Label` by `Month Index`, `Day Nam
 Paste each from `docs/dax_measures.md`, in order.
 
 ## 6. Check the numbers
-With no filters, a card for each measure must match `docs/expected_values.md` (for example Vehicles 356,587,870 and HGV Share 21.3%). If they don't, stop and report what you see.
+With no filters, a card for each measure must match `docs/expected_values.md` (for example Vehicles 356,587,870 and HGV Share 21.3%). If they don't, check the column types and relationships before building any visuals.
 
 ## 7. Report pages
 1. **When:** line chart of `HGV Share` by `dim_hour[hour_label]`, split by `dim_site[direction]`.

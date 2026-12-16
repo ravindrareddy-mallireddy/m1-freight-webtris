@@ -20,8 +20,8 @@
 
 ## Delay and cost model
 - **Delay hours.** For each slow quarter-hour, HGVs × section length (miles) × (1 / max(speed, 10 mph) − 1 / 60 mph). The 60 mph reference is the statutory HGV motorway limit. Quarter-hours at or above 50 mph add nothing. The calculation is done in `scripts/03_clean.py` and stored as `hgv_delay_hours` on the hourly fact.
-- **Section length.** The road distance along each carriageway between consecutive junctions, from OpenStreetMap motorway geometry (`scripts/01b_road_lengths.py`, stored per site as `dim_site[section_km]`). It is 3 to 4% longer than the straight line. Junction positions sit on slip roads, so each length can be off by a few percent.
-- **Value of time.** Taken from the DfT TAG data book, table A1.3.1 (v2.03, May 2026): £86.48 per hour for other goods vehicles, 2023 prices and values, uplifted at the 1.5% a year the table sets, which gives £89.09 for 2025. I read it from the data book spreadsheet itself. A DfT forthcoming-change notice proposes a new uprating method; its 2026 figures (£87.29 existing, £86.93 new, 2023 prices) are within about 2% of this.
+- **Section length.** The road distance along each carriageway between consecutive junctions, from OpenStreetMap motorway geometry (`scripts/01b_road_lengths.py`, stored per site as `dim_site[section_km]`). Over the whole stretch it is 3.6% longer than the straight line between junctions (1 to 6% by section). Junction positions sit on slip roads, so each length can be off by a few percent.
+- **Value of time.** Taken from the DfT TAG data book, table A1.3.1 (v2.03, May 2026): £86.48 per hour for other goods vehicles, 2023 prices and values, uplifted at the 1.5% a year the table sets, which gives £89.09 for 2025. I read it from the data book spreadsheet itself. A DfT forthcoming-change notice proposes a new uprating method; its 2026 figures (£87.29 existing, £86.93 new, 2023 prices) are 2 to 2.5% below the value I use.
 - **Result.** 99,765 HGV delay hours, 3.4 minutes per HGV in slow traffic, £8.9 million over the year. The measure `Value of HGV Time (GBP per hour)` holds the rate, so it is one place to change.
 
 ## Limits to state in the write-up
@@ -29,4 +29,6 @@
 - HGV is a length proxy. Slow-traffic delay is modelled from speed and volume, not measured journey times.
 - The cost covers HGV time only, and is an estimate: section lengths are road distances with a few percent of error.
 - Variable speed limits can look like congestion in this data.
+- The 60 mph reference is the legal limit, but most HGVs are limited to about 56 mph. With 56 mph as the reference the total falls by 8%, to 91,456 delay hours (£8.1 million).
+- Delay is only counted below 50 mph, so slowdowns between 50 and 60 mph add nothing. The speed at one detector is applied to the whole section.
 - One site per section stands in for the whole section.

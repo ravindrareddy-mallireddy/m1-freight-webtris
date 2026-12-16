@@ -12,7 +12,7 @@ Definitions (also in docs/data_notes.md):
   count as 10. Quarter-hours at 50 mph or faster add no delay.
 Output: data/clean/fact_traffic_hourly.csv, dim_hour.csv, data_quality.csv.
 """
-import collections, csv, glob, gzip, math, pathlib, sys
+import collections, csv, glob, gzip, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW, OUT = ROOT / "data" / "raw", ROOT / "data" / "clean"
@@ -20,14 +20,6 @@ SLOW_MPH = 50
 REF_MPH = 60      # statutory motorway limit for HGVs over 7.5 tonnes; the free-flow reference for delay
 MIN_MPH = 10      # speeds below this are treated as 10 mph so a stopped reading cannot give infinite delay
 KM_PER_MILE = 1.609344
-
-
-def km(a, b):
-    """Straight-line distance between two (lat, lon) points in km (haversine)."""
-    p1, p2 = math.radians(a[0]), math.radians(b[0])
-    dl = math.radians(b[1] - a[1])
-    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * 6371.0088 * math.asin(math.sqrt(h))
 
 
 def section_lengths():

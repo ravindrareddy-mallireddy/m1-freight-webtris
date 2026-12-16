@@ -68,12 +68,12 @@ table _Measures
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Weekday vs weekend
 
-	/// Estimated hours lost by HGVs in quarter-hours slower than 50 mph: HGVs x section length x (1/speed - 1/60 mph). Straight-line section length; speeds under 10 mph count as 10.
+	/// Estimated hours lost by HGVs in quarter-hours slower than 50 mph: HGVs x section length x (1/speed - 1/60 mph). Section length is the road distance from OpenStreetMap; speeds under 10 mph count as 10.
 	measure 'HGV Delay Hours' = SUM(fact_traffic_hourly[hgv_delay_hours])
 		formatString: #,0
 		displayFolder: Delay and cost
 
-	/// Measured from speeds, not assumed.
+	/// Modelled from detector speeds and section length, not assumed.
 	measure 'Avg Delay per Slow HGV (min)' = DIVIDE([HGV Delay Hours] * 60, [HGVs In Slow Traffic])
 		formatString: 0.0
 		displayFolder: Delay and cost

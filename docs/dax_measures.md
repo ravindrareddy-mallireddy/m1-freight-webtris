@@ -113,14 +113,14 @@ Weekend minus Weekday HGV Share = [Weekend HGV Share] - [Weekday HGV Share]
 ```dax
 HGV Delay Hours = SUM(fact_traffic_hourly[hgv_delay_hours])
 ```
-- Format: `#,0`  |  Display folder: Delay and cost  |  Estimated hours lost by HGVs in quarter-hours slower than 50 mph: HGVs x section length x (1/speed - 1/60 mph). Straight-line section length; speeds under 10 mph count as 10.
+- Format: `#,0`  |  Display folder: Delay and cost  |  Estimated hours lost by HGVs in quarter-hours slower than 50 mph: HGVs x section length x (1/speed - 1/60 mph). Section length is the road distance from OpenStreetMap; speeds under 10 mph count as 10.
 
 ## Avg Delay per Slow HGV (min)
 
 ```dax
 Avg Delay per Slow HGV (min) = DIVIDE([HGV Delay Hours] * 60, [HGVs In Slow Traffic])
 ```
-- Format: `0.0`  |  Display folder: Delay and cost  |  Measured from speeds, not assumed.
+- Format: `0.0`  |  Display folder: Delay and cost  |  Modelled from detector speeds and section length, not assumed.
 
 ## Value of HGV Time (GBP per hour)
 
